@@ -42,15 +42,44 @@
       </div>
     </div>
 
+    <!-- Aca es la tabalde servicios-->
+
+    <div class="card shadow-sm mb-5">
+      <div class="card-header bg-success text-white">
+        Servicios Disponibles
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>En Promoción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="serviciosTable">
+            <!-- Se llena con JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
     <!-- Otras Funcionalidades -->
     <div class="row g-4">
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
             <i class="bi bi-plus-circle-fill text-success fs-1 mb-2"></i>
-            <h5 class="card-title">Agregar Cliente</h5>
-            <p class="card-text">Agregar un nuevo cliente al sistema.</p>
-            <button class="btn btn-success">Agregar</button>
+            <h5 class="card-title">Agregar Servicios</h5>
+            <p class="card-text">Agregar un nuevo servicio al sistema.</p>
+            <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#modalAgregar">
+            Agregar
+            </button>
           </div>
         </div>
       </div>
@@ -78,6 +107,55 @@
       </div>
     </div>
 
+ <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAgregarLabel">Agregar nuevo servicio</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <!-- Cuerpo con formulario -->
+      <div class="modal-body">
+        <form>
+          <!-- Subir imagen -->
+          <div class="mb-3">
+            <label for="imagen" class="form-label">Imagen del servicio</label>
+            <input class="form-control" type="file" id="imagen" accept="image/*">
+          </div>
+
+          <!-- Nombre del servicio -->
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del servicio</label>
+            <input type="text" class="form-control" id="nombre" placeholder="Ejemplo: Desarrollo Web">
+          </div>
+
+          <!-- Descripción -->
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control" id="descripcion" rows="3" placeholder="Escribe una breve descripción"></textarea>
+          </div>
+
+          <!-- Precio aproximado -->
+          <div class="mb-3">
+            <label for="precio" class="form-label">Precio aproximado</label>
+            <input type="number" class="form-control" id="precio" placeholder="Ejemplo: 150">
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer con botones -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
   </main>
 
   <!-- Footer -->
@@ -88,16 +166,10 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Simulando datos de clientes activos
-    const clientes = [
-      {id:1, nombre:"Juan Pérez", producto:"Desarrollo Web", dias:30, descripcion:"Sitio web corporativo"},
-      {id:2, nombre:"María López", producto:"Aplicación Móvil", dias:45, descripcion:"App para ventas"},
-      {id:3, nombre:"Carlos Martínez", producto:"Mantenimiento IT", dias:60, descripcion:"Soporte mensual"},
-      {id:4, nombre:"Ana Torres", producto:"Cloud Services", dias:90, descripcion:"Migración a la nube"}
-    ];
-
+   fetch("../data/clientes.json")
+  .then(res => res.json())
+  .then(clientes => {
     const tbody = document.getElementById("clientesTable");
-
     clientes.forEach(cliente => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -113,6 +185,30 @@
       `;
       tbody.appendChild(tr);
     });
+  });
+
+   fetch("../data/servicios.json")
+      .then(res => res.json())
+      .then(servicios => {
+        const tbody = document.getElementById("serviciosTable");
+        servicios.forEach(servicio => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${servicio.id_servicio}</td>
+            <td>${servicio.nombre}</td>
+            <td>${servicio.descripcion}</td>
+            <td>$${servicio.precio}</td>
+            <td>${servicio.cantidad}</td>
+            <td>${servicio.en_promocion ? "✅" : "❌"}</td>
+            <td>
+              <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
+              <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+
   </script>
 
 </body>

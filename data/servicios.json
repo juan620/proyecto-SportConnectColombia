@@ -1,0 +1,20 @@
+[
+  {
+    "id_servicio": 1,
+    "nombre": "Desarrollo Web",
+    "descripcion": "Sitios modernos y responsivos.",
+    "precio": 150,
+    "cantidad": 10,
+    "en_promocion": true,
+    "imagen_url": "../assets/img/web.jpg"
+  },
+  {
+    "id_servicio": 2,
+    "nombre": "Aplicaciones Móviles",
+    "descripcion": "Apps Android/iOS a medida.",
+    "precio": 300,
+    "cantidad": 5,
+    "en_promocion": false,
+    "imagen_url": "../assets/img/mobile.jpg"
+  }
+]

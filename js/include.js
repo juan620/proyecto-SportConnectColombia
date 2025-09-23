@@ -14,27 +14,43 @@ if (window.location.pathname.includes("/views/")) {
   const navbarDiv = document.querySelector("[data-include='navbar']");
   if (navbarDiv) {
  navbarDiv.innerHTML = `
-<nav class="navbar navbar-light bg-light d-flex align-items-center justify-content-between px-3">
-  <a class="navbar-brand" href="../index.html">
-    <img src="${logoPath}" width="30" height="30" class="d-inline-block align-top" alt="">
-    TecnoNova Servicios
-  </a>
-  <div class="d-flex gap-2">
-    <a href="${viewsPath}adminPanel.html" class="btn btn-danger">Admin Panel</a>
-    <a href="${viewsPath}login.html" class="btn btn-primary">Login</a>
-     <div class="dropdown">
-      <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownServicios" data-bs-toggle="dropdown" aria-expanded="false">
-        ☰ 
-      </button>
-      <ul class="dropdown-menu" aria-labelledby="dropdownServicios">
-        <li><a class="dropdown-item" href="${viewsPath}servicios.html">Servicios Web</a></li>
-        <li><a class="dropdown-item" href="#">Aplicaciones Móviles</a></li>
-        <li><a class="dropdown-item" href="#">Soporte IT</a></li>
+<nav class="navbar navbar-expand-lg navbar-light bg-light px-3">
+  <div class="container-fluid">
+    <!-- Logo + nombre -->
+    <a class="navbar-brand" href="../index.html">
+      <img src="${logoPath}" width="30" height="30" class="d-inline-block align-top" alt="">
+      TecnoNova Servicios
+    </a>
+
+    <!-- Botón hamburguesa (solo aparece en pantallas pequeñas) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú colapsable -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item">
+          <a class="nav-link" href="${viewsPath}servicios.html">Servicios Web</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="${viewsPath}servicios.html">Aplicaciones Móviles</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="${viewsPath}soporte.html">Soporte IT</a>
+        </li>
       </ul>
+
+      <!-- Botones a la derecha -->
+      <div class="d-flex gap-2">
+        <a href="${viewsPath}adminPanel.html" class="btn btn-danger">Admin Panel</a>
+        <a href="${viewsPath}login.html" class="btn btn-primary">Login</a>
+      </div>
     </div>
   </div>
-  
 </nav>
+
 `;
   }
   // Footer

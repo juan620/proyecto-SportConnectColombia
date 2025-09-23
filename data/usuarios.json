@@ -1,0 +1,18 @@
+[
+  {
+    "id_usuario": 1,
+    "nombre": "Administrador",
+    "email": "admin@tecnonova.com",
+    "contraseña_hash": "123456", 
+    "rol": "admin",
+    "creado_en": "2025-09-23T10:00:00"
+  },
+  {
+    "id_usuario": 2,
+    "nombre": "Juan Pérez",
+    "email": "juan@example.com",
+    "contraseña_hash": "abcdef",
+    "rol": "cliente",
+    "creado_en": "2025-09-23T10:30:00"
+  }
+]
