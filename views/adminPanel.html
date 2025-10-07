@@ -4,21 +4,25 @@
   <meta charset="UTF-8">
   <title>TecnoNova Servicios - Panel Admin</title>
   
-  <!-- CSS -->
+  <!-- CSS principal del proyecto -->
   <link rel="stylesheet" href="../css/style.css">
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Iconos de Bootstrap -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Navbar dinámico cargado con include.js -->
   <div data-include="navbar"></div>
 
-  <!-- Contenido Panel -->
+  <!-- Contenido principal del Panel -->
   <main class="container my-5">
     <h1 class="mb-4 text-center">Panel de Administración</h1>
 
-    <!-- Tabla de Clientes Activos -->
+    <!-- ==========================
+         Tabla de Clientes Activos
+         ========================== -->
     <div class="card shadow-sm mb-5">
       <div class="card-header bg-primary text-white">
         Clientes Activos
@@ -36,14 +40,15 @@
             </tr>
           </thead>
           <tbody id="clientesTable">
-            <!-- Se llena con JS -->
+            <!-- Esta tabla se llena dinámicamente con JS -->
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Aca es la tabalde servicios-->
-
+    <!-- ==========================
+         Tabla de Servicios
+         ========================== -->
     <div class="card shadow-sm mb-5">
       <div class="card-header bg-success text-white">
         Servicios Disponibles
@@ -62,132 +67,180 @@
             </tr>
           </thead>
           <tbody id="serviciosTable">
-            <!-- Se llena con JS -->
+            <!-- Esta tabla también se llena dinámicamente con JS -->
           </tbody>
         </table>
       </div>
     </div>
 
-
-    <!-- Otras Funcionalidades -->
+    <!-- ==========================
+         Tarjetas de Funcionalidades
+         ========================== -->
     <div class="row g-4">
+      <!-- Agregar servicio -->
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
             <i class="bi bi-plus-circle-fill text-success fs-1 mb-2"></i>
             <h5 class="card-title">Agregar Servicios</h5>
             <p class="card-text">Agregar un nuevo servicio al sistema.</p>
+            <!-- Botón que abre modal de agregar servicio -->
             <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#modalAgregar">
-            Agregar
+              Agregar
             </button>
           </div>
         </div>
       </div>
 
+      <!-- Reportes -->
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
             <i class="bi bi-graph-up-arrow text-primary fs-1 mb-2"></i>
             <h5 class="card-title">Reportes</h5>
             <p class="card-text">Visualizar reportes de servicios y clientes.</p>
-            <button class="btn btn-primary">Ver Reportes</button>
+            <a class="btn btn-primary" href="reportes.html">Ver Reportes</a>
           </div>
         </div>
       </div>
 
+      <!-- Configuración -->
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
             <i class="bi bi-gear-fill text-warning fs-1 mb-2"></i>
             <h5 class="card-title">Configuración</h5>
             <p class="card-text">Configurar los parámetros de la empresa y servicios.</p>
-            <button class="btn btn-warning text-white">Configurar</button>
+            <!-- Botón que abre modal de configuración -->
+            <button class="btn btn-warning text-white" data-bs-toggle="modal" data-bs-target="#modalConfig">
+              Configurar
+            </button>
           </div>
         </div>
       </div>
     </div>
 
- <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      
-      <!-- Encabezado -->
-      <div class="modal-header">
-        <h5 class="modal-title" id="modalAgregarLabel">Agregar nuevo servicio</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    <!-- ==========================
+         Modal: Agregar Servicio
+         ========================== -->
+    <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalAgregarLabel">Agregar nuevo servicio</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Formulario para capturar datos del nuevo servicio -->
+            <form>
+              <div class="mb-3">
+                <label for="imagen" class="form-label">Imagen del servicio</label>
+                <input class="form-control" type="file" id="imagen" accept="image/*">
+              </div>
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del servicio</label>
+                <input type="text" class="form-control" id="nombre" placeholder="Ejemplo: Desarrollo Web">
+              </div>
+              <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control" id="descripcion" rows="3" placeholder="Escribe una breve descripción"></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="precio" class="form-label">Precio aproximado</label>
+                <input type="number" class="form-control" id="precio" placeholder="Ejemplo: 150">
+              </div>
+            </form>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+
+        </div>
       </div>
-
-      <!-- Cuerpo con formulario -->
-      <div class="modal-body">
-        <form>
-          <!-- Subir imagen -->
-          <div class="mb-3">
-            <label for="imagen" class="form-label">Imagen del servicio</label>
-            <input class="form-control" type="file" id="imagen" accept="image/*">
-          </div>
-
-          <!-- Nombre del servicio -->
-          <div class="mb-3">
-            <label for="nombre" class="form-label">Nombre del servicio</label>
-            <input type="text" class="form-control" id="nombre" placeholder="Ejemplo: Desarrollo Web">
-          </div>
-
-          <!-- Descripción -->
-          <div class="mb-3">
-            <label for="descripcion" class="form-label">Descripción</label>
-            <textarea class="form-control" id="descripcion" rows="3" placeholder="Escribe una breve descripción"></textarea>
-          </div>
-
-          <!-- Precio aproximado -->
-          <div class="mb-3">
-            <label for="precio" class="form-label">Precio aproximado</label>
-            <input type="number" class="form-control" id="precio" placeholder="Ejemplo: 150">
-          </div>
-        </form>
-      </div>
-
-      <!-- Footer con botones -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Guardar</button>
-      </div>
-
     </div>
-  </div>
-</div>
+
+    <!-- ==========================
+         Modal: Configuración
+         ========================== -->
+    <div class="modal fade" id="modalConfig" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content shadow-lg">
+          <div class="modal-header bg-warning text-white">
+            <h5 class="modal-title">Configuración del Sistema</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Formulario de configuración -->
+            <form id="configForm">
+              <div class="mb-3">
+                <label class="form-label">Notificaciones</label>
+                <select class="form-select" id="notificaciones">
+                  <option value="on">Activadas</option>
+                  <option value="off">Desactivadas</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="horario" class="form-label">Horario de Atención</label>
+                <input type="text" class="form-control" id="horario" placeholder="Ej: 8:00 AM - 6:00 PM">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Tema Visual</label>
+                <select class="form-select" id="tema">
+                  <option value="claro">Claro</option>
+                  <option value="oscuro">Oscuro</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Guardar Configuración</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </main>
 
-  <!-- Footer -->
+  <!-- Footer dinámico -->
   <div data-include="footer"></div>
 
-  <!-- JS -->
+  <!-- Scripts -->
   <script src="../js/include.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-   fetch("../data/clientes.json")
-  .then(res => res.json())
-  .then(clientes => {
-    const tbody = document.getElementById("clientesTable");
-    clientes.forEach(cliente => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${cliente.id}</td>
-        <td>${cliente.nombre}</td>
-        <td>${cliente.producto}</td>
-        <td>${cliente.dias}</td>
-        <td>${cliente.descripcion}</td>
-        <td>
-          <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
-          <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  });
+    // ======================
+    // Cargar Clientes desde JSON
+    // ======================
+    fetch("../data/clientes.json")
+      .then(res => res.json())
+      .then(clientes => {
+        const tbody = document.getElementById("clientesTable");
+        clientes.forEach(cliente => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${cliente.id}</td>
+            <td>${cliente.nombre}</td>
+            <td>${cliente.producto}</td>
+            <td>${cliente.dias}</td>
+            <td>${cliente.descripcion}</td>
+            <td>
+              <!-- Botones de acción: editar y eliminar -->
+              <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
+              <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
 
-   fetch("../data/servicios.json")
+    // ======================
+    // Cargar Servicios desde JSON
+    // ======================
+    fetch("../data/servicios.json")
       .then(res => res.json())
       .then(servicios => {
         const tbody = document.getElementById("serviciosTable");
@@ -201,6 +254,7 @@
             <td>${servicio.cantidad}</td>
             <td>${servicio.en_promocion ? "✅" : "❌"}</td>
             <td>
+              <!-- Botones de acción: editar y eliminar -->
               <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
               <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
             </td>
@@ -209,7 +263,37 @@
         });
       });
 
-  </script>
+    // ======================
+    // Guardar configuración en LocalStorage
+    // ======================
+    document.getElementById("configForm").addEventListener("submit", (e) => {
+      e.preventDefault();
 
+      const config = {
+        notificaciones: document.getElementById("notificaciones").value,
+        horario: document.getElementById("horario").value,
+        tema: document.getElementById("tema").value
+      };
+
+      // Persistencia de configuración
+      localStorage.setItem("configuracionSistema", JSON.stringify(config));
+      alert("Configuración guardada correctamente ✅");
+
+      // Cerrar modal después de guardar
+      bootstrap.Modal.getInstance(document.getElementById("modalConfig")).hide();
+    });
+
+    // ======================
+    // Cargar configuración guardada al iniciar
+    // ======================
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedConfig = JSON.parse(localStorage.getItem("configuracionSistema"));
+      if (savedConfig) {
+        document.getElementById("notificaciones").value = savedConfig.notificaciones;
+        document.getElementById("horario").value = savedConfig.horario;
+        document.getElementById("tema").value = savedConfig.tema;
+      }
+    });
+  </script>
 </body>
 </html>

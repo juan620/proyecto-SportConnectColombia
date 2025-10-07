@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reportes - TecnoNova</title>
+
+  <!-- Bootstrap para estilos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Librería Chart.js para generar gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Íconos de Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  
+  <!-- Navbar dinámico -->
+  <div data-include="navbar"></div>
+
+  <!-- ======================
+       Contenido principal
+       ====================== -->
+  <main class="container my-5">
+    <h1 class="mb-4 text-center">Reportes del Sistema</h1>
+
+    <div class="row g-4">
+      <!-- Reporte 1: Usuarios por rol -->
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">Usuarios por Rol</div>
+          <div class="card-body">
+            <!-- Gráfico tipo doughnut -->
+            <canvas id="usuariosChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reporte 2: Servicios más escogidos -->
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-success text-white">Servicios más escogidos</div>
+          <div class="card-body">
+            <!-- Gráfico tipo barra -->
+            <canvas id="serviciosChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer dinámico -->
+  <div data-include="footer"></div>
+
+  <!-- Script que carga navbar/footer -->
+  <script src="../js/include.js"></script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    // ======================
+    // Cargar datos de usuarios
+    // ======================
+    let usuarios = [];
+    try {
+      const res = await fetch("../data/usuarios.json");
+      if (res.ok) usuarios = await res.json();
+    } catch (err) {
+      console.error("Error cargando usuarios:", err);
+    }
+
+    // ======================
+    // Cargar datos de servicios
+    // ======================
+    let servicios = [];
+    try {
+      const res = await fetch("../data/servicios.json");
+      if (res.ok) servicios = await res.json();
+    } catch (err) {
+      console.error("Error cargando servicios:", err);
+    }
+
+    // ======================
+    // Reporte 1: Usuarios por rol
+    // Agrupamos usuarios según su rol
+    // ======================
+    const roles = {};
+    usuarios.forEach(u => {
+      const rol = u.rol || "usuario"; // si no tiene rol definido, se asigna "usuario"
+      roles[rol] = (roles[rol] || 0) + 1;
+    });
+
+    // Renderizar gráfico de tipo doughnut
+    new Chart(document.getElementById("usuariosChart"), {
+      type: "doughnut",
+      data: {
+        labels: Object.keys(roles),
+        datasets: [{
+          label: "Usuarios por rol",
+          data: Object.values(roles),
+          backgroundColor: ["#0d6efd", "#dc3545", "#198754", "#ffc107"] // colores por rol
+        }]
+      }
+    });
+
+    // ======================
+    // Reporte 2: Servicios más escogidos
+    // Contamos cuántos usuarios tienen cada servicio
+    // ======================
+    const conteoServicios = {};
+    usuarios.forEach(u => {
+      (u.servicios || []).forEach(id => {
+        conteoServicios[id] = (conteoServicios[id] || 0) + 1;
+      });
+    });
+
+    // Asociamos ID de servicio con su nombre para mostrar en la gráfica
+    const nombresServicios = [];
+    const valores = [];
+    for (const id in conteoServicios) {
+      const svc = servicios.find(s => s.id_servicio == id);
+      nombresServicios.push(svc ? svc.nombre : "Desconocido");
+      valores.push(conteoServicios[id]);
+    }
+
+    // Renderizar gráfico de barras
+    new Chart(document.getElementById("serviciosChart"), {
+      type: "bar",
+      data: {
+        labels: nombresServicios,
+        datasets: [{
+          label: "Cantidad de usuarios que lo tienen",
+          data: valores,
+          backgroundColor: "#198754"
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true } // asegura que el eje Y inicie en 0
+        }
+      }
+    });
+  });
+  </script>
+</body>
+</html>

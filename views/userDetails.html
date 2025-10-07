@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenido - TecnoNova</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div data-include="navbar"></div>
+
+  <main class="container py-5">
+    <h1 id="welcome" class="mb-3"></h1>
+    <p class="lead">Acciones rápidas:</p>
+    <div class="mb-4 d-flex gap-2">
+      <button class="btn btn-success">Adquirir nuevo servicio</button>
+      <button class="btn btn-info">Enviar pregunta</button>
+      <button class="btn btn-secondary" id="btnHistorial">Revisar historial</button>
+      <button class="btn btn-outline-danger" id="btnLogout">Cerrar sesión</button>
+    </div>
+
+    <h4>Servicios activos</h4>
+    <ul id="serviciosList" class="list-group mb-4"></ul>
+
+    <div id="historial" style="display:none;">
+      <h4>Historial de servicios</h4>
+      <p class="text-muted">(Simulado)</p>
+      <ul id="histList" class="list-group"></ul>
+    </div>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <script src="../js/include.js"></script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const user = JSON.parse(localStorage.getItem('usuarioLogueado') || 'null');
+    if (!user) {
+      // no logueado -> volver al login
+      window.location.href = 'login.html';
+      return;
+    }
+
+    document.getElementById('welcome').textContent = `Bienvenido, ${user.nombre}`;
+
+    // cargar servicios.json para mostrar detalles (si existe)
+    let serviciosData = [];
+    try {
+      const res = await fetch('../data/servicios.json');
+      if (res.ok) serviciosData = await res.json();
+    } catch (err) {
+      console.warn('No se pudo cargar servicios.json:', err);
+    }
+
+    const serviciosList = document.getElementById('serviciosList');
+    serviciosList.innerHTML = '';
+
+    // user.servicios debería ser un array de ids
+    (user.servicios || []).forEach(id => {
+      const svc = serviciosData.find(s => s.id_servicio == id);
+      const li = document.createElement('li');
+      li.className = 'list-group-item';
+      if (svc) {
+        li.innerHTML = `<b>${svc.nombre}</b> — $${svc.precio} <br><small class="text-muted">${svc.descripcion}</small>`;
+      } else {
+        li.textContent = `Servicio #${id} (detalle no disponible)`;
+      }
+      serviciosList.appendChild(li);
+    });
+
+    // Historial (simulado)
+    document.getElementById('btnHistorial').addEventListener('click', () => {
+      document.getElementById('historial').style.display = 'block';
+      const histList = document.getElementById('histList');
+      histList.innerHTML = '<li class="list-group-item">No hay historial real. (Simulado)</li>';
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      localStorage.removeItem('usuarioLogueado');
+      window.location.href = 'login.html';
+    });
+  });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

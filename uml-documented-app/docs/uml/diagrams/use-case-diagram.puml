@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+actor "Usuario" as User
+actor "Administrador" as Admin
+rectangle "TecnoNova Servicios" as System {
+
+  -- Funciones de Usuario --
+  User --> (Login)
+  User --> (Registro)
+  User --> (Ver Perfil)
+  User --> (Actualizar Perfil)
+  User --> (Eliminar Cuenta)
+  User --> (Ver Servicios Disponibles)
+  User --> (Adquirir Servicio)
+  User --> (Ver Historial de Servicios)
+  User --> (Enviar Pregunta / Soporte)
+
+  (Login) --> (Autenticación de Usuario)
+  (Registro) --> (Creación de Cuenta)
+
+  -- Funciones de Administrador --
+  Admin --> (Login)
+  Admin --> (Panel de Administración)
+  Admin --> (Gestionar Usuarios)
+  Admin --> (Agregar Servicio)
+  Admin --> (Editar Servicio)
+  Admin --> (Eliminar Servicio)
+  Admin --> (Ver Reportes)
+  Admin --> (Configurar Sistema)
+
+  (Panel de Administración) --> (Gestionar Usuarios)
+  (Panel de Administración) --> (Gestionar Servicios)
+  (Panel de Administración) --> (Ver Reportes)
+  (Panel de Administración) --> (Configurar Sistema)
+
+  (Gestionar Servicios) <|-- (Agregar Servicio)
+  (Gestionar Servicios) <|-- (Editar Servicio)
+  (Gestionar Servicios) <|-- (Eliminar Servicio)
+}
+
+@enduml

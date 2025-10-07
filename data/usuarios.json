@@ -1,18 +1,18 @@
 [
   {
     "id_usuario": 1,
-    "nombre": "Administrador",
-    "email": "admin@tecnonova.com",
-    "contraseña_hash": "123456", 
+    "nombre": "Juan Pérez",
+    "email": "juan@1",
+    "password": "123",
     "rol": "admin",
-    "creado_en": "2025-09-23T10:00:00"
+    "servicios": [1, 2]
   },
   {
     "id_usuario": 2,
-    "nombre": "Juan Pérez",
-    "email": "juan@example.com",
-    "contraseña_hash": "abcdef",
-    "rol": "cliente",
-    "creado_en": "2025-09-23T10:30:00"
+    "nombre": "Ana Gómez",
+    "email": "ana@example.com",
+    "password": "abc123",
+    "rol": "usuario",
+    "servicios": [2]
   }
 ]
