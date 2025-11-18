@@ -2,14 +2,63 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>TecnoNova Servicios - Login</title>
+  <title>SportConnect - Hombres</title>
   
   <!-- CSS -->
-  <!-- CSS -->
-<link rel="stylesheet" href="../css/style.css">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* Imagenes uniformes */
+    .producto-img {
+      height: 260px;
+      object-fit: cover;
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* Tarjetas minimalistas */
+    .card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card-body h5 {
+      font-weight: 600;
+      color: #202020;
+    }
+
+    .precio {
+      font-size: 1.6rem;
+      color: #0860f2;
+      font-weight: bold;
+    }
+
+    /* Mantener el botón alineado al final */
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Layout limpio */
+    .seccion-titulo {
+      font-size: 2.2rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #0a0a0a;
+    }
+  </style>
 
 </head>
 <body>
@@ -17,97 +66,55 @@
   <!-- Navbar -->
   <div data-include="navbar"></div>
 
-  <!-- Contenido Servicios -->
+  <!-- ===========================
+       SECCIÓN HOMBRES
+       =========================== -->
+  <div class="container my-5">
+    <h2 class="seccion-titulo">Hombres</h2>
 
-<div class="container my-5">
-  <div class="row g-4">
+    <div class="row g-4 justify-content-center">
 
-    <!-- Servicio 1: Desarrollo Web -->
-    <div class="col-md-3">
-      <div class="card h-100 shadow-sm">
-        <img src="../assets/img/desarrolloWeb.jpg" class="card-img-top" alt="Desarrollo Web">
-        <div class="card-body text-center">
-          <h3 class="text-ligh">Desarrollo Web</h3>
-          <p class="text-primary fw-bold">Desde <span class="fs-1">$150</span></p>
-          <ul class="list-unstyled mb-4">
-            <li>Diseños modernos y responsive</li>
-            <li>SEO y optimización de velocidad</li>
-            <li>Integración con bases de datos</li>
-          </ul>
-          <a class="btn btn-primary btn-sm mt-2" href="./desarrolloWeb.html">Ver más</a>
+      <!-- Producto 1 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="card shadow-sm">
+          <img src="../assets/img/hombre1.jpg" class="producto-img" alt="Producto Hombre 1">
+          <div class="card-body text-center">
+            <h5>Camiseta DryFit Pro</h5>
+            <p class="precio">$80.000</p>
+            <p class="text-muted">Tela transpirable • Corte deportivo • Alta durabilidad</p>
+            <button class="btn btn-primary btn-sm mt-2">Ver detalles</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Servicio 2: Auditoría de Seguridad -->
-    <div class="col-md-3">
-      <div class="card h-100 shadow-sm">
-        <img src="../assets/img/seguridad.jpg" class="card-img-top" alt="Auditoría de Seguridad">
-        <div class="card-body text-center">
-          <h3 class="card-title">Auditoría de Seguridad</h3>
-          <p class="text-primary fw-bold">Desde<span class="fs-1">$200</span></p>
-          <ul class="list-unstyled mb-4">
-            <li>Detección de vulnerabilidades</li>
-            <li>Protección de datos sensibles</li>
-            <li>Recomendaciones de mejora</li>
-          </ul>
-          <button class="btn btn-primary btn-sm mt-2">Ver más</button>
+      <!-- Producto 2 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="card shadow-sm">
+          <img src="../assets/img/hombre2.webp" class="producto-img" alt="Producto Hombre 2">
+          <div class="card-body text-center">
+            <h5>Pantaloneta Runner</h5>
+            <p class="precio">$65.000</p>
+            <p class="text-muted">Ligera • Bolsillos laterales • Secado rápido</p>
+            <button class="btn btn-primary btn-sm mt-2">Ver detalles</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Servicio 3: Hosting y Cloud -->
-    <div class="col-md-3">
-      <div class="card h-100 shadow-sm">
-        <img src="../assets/img/hosting.jpg" class="card-img-top" alt="Hosting y Cloud">
-        <div class="card-body text-center">
-          <h3 class="card-title">Hosting y Cloud</h3>
-          <p class="text-primary fw-bold"><span class="fs-1">$100</span></p>
-          <ul class="list-unstyled mb-4">
-            <li>Servidores escalables</li>
-            <li>Backups automáticos</li>
-            <li>Soporte 24/7</li>
-          </ul>
-          <button class="btn btn-primary btn-sm mt-2">Ver más</button>
+      <!-- Producto 3 -->
+      <div class="col-md-4 col-sm-6">
+        <div class="card shadow-sm">
+          <img src="../assets/img/hombre3.jpg" class="producto-img" alt="Producto Hombre 3">
+          <div class="card-body text-center">
+            <h5>Sudadera SportConnect</h5>
+            <p class="precio">$120.000</p>
+            <p class="text-muted">Suave • Ajuste perfecto • Ideal para frío</p>
+            <button class="btn btn-primary btn-sm mt-2">Ver detalles</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Servicio 4: Soporte IT -->
-    <div class="col-md-3">
-      <div class="card h-100 shadow-sm">
-        <img src="../assets/img/soporte.jpg" class="card-img-top" alt="Soporte IT">
-        <div class="card-body text-center">
-          <h3 class="card-title">Soporte IT</h3>
-          <p class="text-primary fw-bold">Desde <span class="fs-1">$120</span></p>
-          <ul class="list-unstyled mb-4">
-            <li>Resolución de incidencias</li>
-            <li>Monitoreo de sistemas</li>
-            <li>Asistencia rápida</li>
-          </ul>
-          <button class="btn btn-primary btn-sm mt-2">Ver más</button>
-        </div>
-      </div>
     </div>
-
   </div>
-</div>
-<style>
-
-    .card-img-top {
-    height: 200px;        /* Ajusta la altura que quieras */
-    object-fit: cover;    /* Hace que la imagen llene el espacio sin deformarse */
-}
-/*Los botones se ajustan a el contenedor, no se ven todos paralelos, con estas
-propiedades aseguramos que no lo hagan*/
-.card-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between; /* Empuja el botón hacia abajo */
-    height: 100%; /* Asegura que ocupe todo el espacio de la card */
-}
-</style>
-
 
   <!-- Footer -->
   <div data-include="footer"></div>

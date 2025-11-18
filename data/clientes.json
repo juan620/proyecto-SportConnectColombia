@@ -1,6 +1,6 @@
 [
-  {"id":1,"nombre":"Juan Pérez","producto":"Desarrollo Web","dias":30,"descripcion":"Sitio web corporativo"},
-  {"id":2,"nombre":"María López","producto":"Aplicación Móvil","dias":45,"descripcion":"App para ventas"},
-  {"id":3,"nombre":"Carlos Martínez","producto":"Mantenimiento IT","dias":60,"descripcion":"Soporte mensual"},
-  {"id":4,"nombre":"Ana Torres","producto":"Cloud Services","dias":90,"descripcion":"Migración a la nube"}
+  {"id":1,"nombre":"Juan Pérez","compras":"20","dias":30,"correo":"juan@gmail.com"},
+  {"id":2,"nombre":"María López","compras":"5","dias":45,"correo":"maria@gmail.com"},
+  {"id":3,"nombre":"Carlos Martínez","compras":"58","dias":60,"correo":"carlos@gmail.com"},
+  {"id":4,"nombre":"Ana Torres","compras":"0","dias":90,"correo":"ana@gmail.com"}
 ]

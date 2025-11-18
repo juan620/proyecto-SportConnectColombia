@@ -4,107 +4,168 @@
   <meta charset="UTF-8">
   <title>Reportes - TecnoNova</title>
 
-  <!-- Bootstrap para estilos -->
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Librería Chart.js para generar gráficos -->
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <!-- Íconos de Bootstrap -->
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+      .metric-card{
+        transition: .3s ease;
+        cursor: pointer;
+      }
+      .metric-card:hover{
+        transform: scale(1.03);
+        box-shadow: 0 0 15px rgba(0,0,0,.2);
+      }
+  </style>
 </head>
 <body>
-  
-  <!-- Navbar dinámico -->
+
+  <!-- Navbar -->
   <div data-include="navbar"></div>
 
-  <!-- ======================
-       Contenido principal
-       ====================== -->
   <main class="container my-5">
-    <h1 class="mb-4 text-center">Reportes del Sistema</h1>
 
+    <h1 class="mb-4 text-center">Panel de Reportes</h1>
+
+    <!-- TARJETAS DE MÉTRICAS -->
+    <div class="row text-center mb-4 g-4">
+
+      <div class="col-md-3">
+        <div class="card metric-card shadow-sm p-3">
+          <h5><i class="bi bi-people-fill text-primary"></i> Usuarios</h5>
+          <h2 id="totalUsuarios">0</h2>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card metric-card shadow-sm p-3">
+          <h5><i class="bi bi-box-seam text-success"></i> Productos</h5>
+          <h2 id="totalProductos">0</h2>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card metric-card shadow-sm p-3">
+          <h5><i class="bi bi-tools text-warning"></i> Servicios</h5>
+          <h2 id="totalServicios">0</h2>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card metric-card shadow-sm p-3">
+          <h5><i class="bi bi-currency-dollar text-danger"></i> Ventas</h5>
+          <h2 id="totalVentas">0</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GRAFICAS -->
     <div class="row g-4">
-      <!-- Reporte 1: Usuarios por rol -->
+
+      <!-- Usuarios por rol -->
       <div class="col-md-6">
         <div class="card shadow-sm">
           <div class="card-header bg-primary text-white">Usuarios por Rol</div>
           <div class="card-body">
-            <!-- Gráfico tipo doughnut -->
             <canvas id="usuariosChart"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- Reporte 2: Servicios más escogidos -->
+      <!-- Servicios más usados -->
       <div class="col-md-6">
         <div class="card shadow-sm">
-          <div class="card-header bg-success text-white">Servicios más escogidos</div>
+          <div class="card-header bg-success text-white">Servicios más utilizados</div>
           <div class="card-body">
-            <!-- Gráfico tipo barra -->
             <canvas id="serviciosChart"></canvas>
           </div>
         </div>
       </div>
+
+      <!-- Productos más vendidos -->
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-warning text-dark">Productos más vendidos</div>
+          <div class="card-body">
+            <canvas id="productosChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registro de usuarios por mes -->
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-info text-white">Usuarios nuevos por mes</div>
+          <div class="card-body">
+            <canvas id="crecimientoChart"></canvas>
+          </div>
+        </div>
+      </div>
+
     </div>
+
   </main>
 
-  <!-- Footer dinámico -->
   <div data-include="footer"></div>
-
-  <!-- Script que carga navbar/footer -->
   <script src="../js/include.js"></script>
 
   <script>
   document.addEventListener("DOMContentLoaded", async () => {
-    // ======================
-    // Cargar datos de usuarios
-    // ======================
-    let usuarios = [];
-    try {
-      const res = await fetch("../data/usuarios.json");
-      if (res.ok) usuarios = await res.json();
-    } catch (err) {
-      console.error("Error cargando usuarios:", err);
-    }
 
     // ======================
-    // Cargar datos de servicios
+    // Cargar datos
     // ======================
-    let servicios = [];
-    try {
-      const res = await fetch("../data/servicios.json");
-      if (res.ok) servicios = await res.json();
-    } catch (err) {
-      console.error("Error cargando servicios:", err);
-    }
+    const cargarJSON = async (ruta) => {
+      try {
+        const resp = await fetch(ruta);
+        return resp.ok ? resp.json() : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const usuarios = await cargarJSON("../data/usuarios.json");
+    const productos = await cargarJSON("../data/productos.json");
+    const servicios = await cargarJSON("../data/servicios.json");
+    const ventas = await cargarJSON("../data/ventas.json");
 
     // ======================
-    // Reporte 1: Usuarios por rol
-    // Agrupamos usuarios según su rol
+    // Mostrar métricas
+    // ======================
+    document.getElementById("totalUsuarios").textContent = usuarios.length;
+    document.getElementById("totalProductos").textContent = productos.length || 12;
+    document.getElementById("totalServicios").textContent = servicios.length || 6;
+    document.getElementById("totalVentas").textContent = ventas.length || 34;
+
+    // ======================
+    // USUARIOS POR ROL
     // ======================
     const roles = {};
     usuarios.forEach(u => {
-      const rol = u.rol || "usuario"; // si no tiene rol definido, se asigna "usuario"
+      const rol = u.rol || "usuario";
       roles[rol] = (roles[rol] || 0) + 1;
     });
 
-    // Renderizar gráfico de tipo doughnut
     new Chart(document.getElementById("usuariosChart"), {
       type: "doughnut",
       data: {
         labels: Object.keys(roles),
         datasets: [{
-          label: "Usuarios por rol",
           data: Object.values(roles),
-          backgroundColor: ["#0d6efd", "#dc3545", "#198754", "#ffc107"] // colores por rol
+          backgroundColor: ["#0d6efd","#198754","#dc3545","#ffc107"]
         }]
       }
     });
 
     // ======================
-    // Reporte 2: Servicios más escogidos
-    // Contamos cuántos usuarios tienen cada servicio
+    // SERVICIOS MÁS USADOS
     // ======================
     const conteoServicios = {};
     usuarios.forEach(u => {
@@ -113,34 +174,82 @@
       });
     });
 
-    // Asociamos ID de servicio con su nombre para mostrar en la gráfica
-    const nombresServicios = [];
-    const valores = [];
-    for (const id in conteoServicios) {
-      const svc = servicios.find(s => s.id_servicio == id);
-      nombresServicios.push(svc ? svc.nombre : "Desconocido");
-      valores.push(conteoServicios[id]);
-    }
+    const nombresServicios = Object.keys(conteoServicios).map(id => {
+      const s = servicios.find(s => s.id_servicio == id);
+      return s ? s.nombre : "Desconocido";
+    });
+    const valoresServicios = Object.values(conteoServicios);
 
-    // Renderizar gráfico de barras
     new Chart(document.getElementById("serviciosChart"), {
       type: "bar",
       data: {
         labels: nombresServicios,
         datasets: [{
-          label: "Cantidad de usuarios que lo tienen",
-          data: valores,
-          backgroundColor: "#198754"
+          label: "Usuarios",
+          data: valoresServicios
         }]
       },
-      options: {
-        responsive: true,
-        scales: {
-          y: { beginAtZero: true } // asegura que el eje Y inicie en 0
-        }
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // ======================
+    // PRODUCTOS MÁS VENDIDOS
+    // (datos simulados si no existe ventas.json)
+    // ======================
+    const conteoProductos = {};
+
+    ventas.forEach(v => {
+      (v.productos || []).forEach(id => {
+        conteoProductos[id] = (conteoProductos[id] || 0) + 1;
+      });
+    });
+
+    if (Object.keys(conteoProductos).length === 0) {
+      productos.slice(0, 5).forEach(p => {
+        conteoProductos[p.id_producto] = Math.floor(Math.random()*20)+5;
+      });
+    }
+
+    const nombresProductos = Object.keys(conteoProductos).map(id => {
+      const p = productos.find(p => p.id_producto == id);
+      return p ? p.nombre : "Producto";
+    });
+
+    const valoresProductos = Object.values(conteoProductos);
+
+    new Chart(document.getElementById("productosChart"), {
+      type: "bar",
+      data: {
+        labels: nombresProductos,
+        datasets: [{
+          label: "Ventas",
+          data: valoresProductos
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // ======================
+    // USUARIOS NUEVOS POR MES
+    // (simulado mientras no tengas fechas)
+    // ======================
+    const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+    const datosCrecimiento = meses.map(() => Math.floor(Math.random()*20));
+
+    new Chart(document.getElementById("crecimientoChart"), {
+      type: "line",
+      data: {
+        labels: meses,
+        datasets: [{
+          label: "Usuarios nuevos",
+          data: datosCrecimiento,
+          borderWidth: 2
+        }]
       }
     });
+
   });
   </script>
+
 </body>
 </html>

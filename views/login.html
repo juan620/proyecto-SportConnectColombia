@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>TecnoNova Servicios - Login</title>
+  <title>SportConnect Colombia - Login</title>
 
   <!-- Estilos CSS propios -->
   <link rel="stylesheet" href="../css/style.css">
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Navbar dinámico (insertado con include.js) -->
+  <!-- NAVBAR DINÁMICO -->
   <div data-include="navbar"></div>
 
   <!-- =====================
@@ -27,7 +27,6 @@
           <div class="card-body">
             <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
 
-            <!-- Formulario principal de login -->
             <form id="loginForm">
               <div class="mb-3">
                 <label for="loginEmail" class="form-label">Correo electrónico</label>
@@ -42,10 +41,8 @@
               </div>
             </form>
 
-            <!-- Mensajes de error (login o registro) -->
             <p id="errorMsg" class="text-danger text-center mt-2"></p>
 
-            <!-- Botón para abrir modal de registro -->
             <p class="text-center mt-3">
               ¿No tienes cuenta?
               <button class="btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#registroUser">Regístrate aquí</button>
@@ -60,155 +57,233 @@
        MODAL DE REGISTRO
        ===================== -->
   <div class="modal fade" id="registroUser" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
       <div class="modal-content shadow-lg">
+
         <div class="modal-header bg-primary text-white">
           <h5 class="modal-title">Crear Cuenta</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+
         <div class="modal-body">
-          <!-- Formulario de registro -->
-          <form id="registerForm">
-            <div class="mb-3">
-              <label for="regEmail" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="regEmail" required>
+
+          <!-- PESTAÑAS -->
+          <ul class="nav nav-tabs mb-3" id="registroTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="user-tab" data-bs-toggle="tab" data-bs-target="#tabUsuario" type="button" role="tab">Usuario</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="empresa-tab" data-bs-toggle="tab" data-bs-target="#tabEmpresa" type="button" role="tab">Empresa</button>
+            </li>
+          </ul>
+
+          <!-- CONTENEDOR DE TABS -->
+          <div class="tab-content">
+
+            <!-- TAB USUARIO -->
+            <div class="tab-pane fade show active" id="tabUsuario" role="tabpanel">
+              <form id="registerFormUser">
+
+                <div class="mb-3">
+                  <label class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="regEmailUser" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Contraseña</label>
+                  <input type="password" class="form-control" id="regPasswordUser" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Repetir contraseña</label>
+                  <input type="password" class="form-control" id="regPasswordUser2" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-success">Registrarsecl</button>
+                </div>
+
+              </form>
             </div>
-            <div class="mb-3">
-              <label for="regPassword" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="regPassword" required>
+
+            <!-- TAB EMPRESA -->
+            <div class="tab-pane fade" id="tabEmpresa" role="tabpanel">
+              <form id="registerFormEmpresa">
+
+                <div class="mb-3">
+                  <label class="form-label">Nombre de la Empresa</label>
+                  <input type="text" class="form-control" id="empresaNombre" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Correo de la Empresa</label>
+                  <input type="email" class="form-control" id="empresaCorreo" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Teléfono</label>
+                  <input type="text" class="form-control" id="empresaTelefono" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">NIT o Cédula</label>
+                  <input type="text" class="form-control" id="empresaNit" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Contraseña</label>
+                  <input type="password" class="form-control" id="empresaPass" required>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Repetir Contraseña</label>
+                  <input type="password" class="form-control" id="empresaPass2" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-dark">Registrar Empresa</button>
+                </div>
+
+              </form>
             </div>
-            <div class="mb-3">
-              <label for="regPassword2" class="form-label">Repetir Contraseña</label>
-              <input type="password" class="form-control" id="regPassword2" required>
-            </div>
-            <div class="d-grid gap-2">
-              <button type="submit" class="btn btn-success">Registrarse</button>
-            </div>
-          </form>
+
+          </div>
+
           <p class="text-center mt-3 small">
             ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
           </p>
+
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer dinámico -->
+
+  <!-- FOOTER -->
   <div data-include="footer"></div>
 
-  <!-- Script para cargar navbar y footer -->
   <script src="../js/include.js"></script>
 
   <!-- =====================
-       LÓGICA DE LOGIN/REGISTER
+       JS LOGIN & REGISTRO
        ===================== -->
   <script>
   document.addEventListener('DOMContentLoaded', () => {
 
-    // Referencias a formularios y mensajes
-    const loginForm = document.getElementById('loginForm');
-    const registerForm = document.getElementById('registerForm');
     const errorMsg = document.getElementById('errorMsg');
 
-    /**
-     * Función para cargar usuarios
-     * - Primero intenta desde usuarios.json
-     * - Luego mezcla con usuarios guardados en localStorage
-     */
     async function cargarUsuarios() {
       let usuarios = [];
       try {
         const res = await fetch('../data/usuarios.json');
         if (res.ok) usuarios = await res.json();
-      } catch (err) {
-        console.warn('No se pudo cargar usuarios.json (puede fallar en file://).', err);
-      }
+      } catch (e) {}
+
       const locales = JSON.parse(localStorage.getItem('usuariosLocal') || '[]');
       return usuarios.concat(locales);
     }
 
-    // Helper: obtiene la contraseña sin importar cómo esté nombrado el campo
     function obtenerPassword(u) {
-      return u.password || u.contrasena || u.contrasena_hash || u.contraseña || u.contraseña_hash || '';
+      return u.password || u.contrasena || u.contraseña || "";
     }
 
-    // =====================
-    // LOGIN (validación simple)
-    // =====================
-    loginForm.addEventListener('submit', async (e) => {
+    // ================= LOGIN =================
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      errorMsg.textContent = '';
 
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
+      const email = loginEmail.value.toLowerCase();
+      const pass = loginPassword.value;
 
       const usuarios = await cargarUsuarios();
 
-      // Buscar coincidencia email + contraseña
-      const user = usuarios.find(u => {
-        const uemail = (u.email || '').toString().toLowerCase();
-        return uemail === email && obtenerPassword(u) === password;
-      });
+      const user = usuarios.find(u => (u.email || "").toLowerCase() === email && obtenerPassword(u) === pass);
 
       if (user) {
-        // Guardar sesión en localStorage
         localStorage.setItem('usuarioLogueado', JSON.stringify(user));
-        // Redirigir a la vista de perfil/detalles
-        window.location.href = 'userDetails.html';
+        window.location.href = "userDetails.html";
       } else {
-        errorMsg.textContent = 'Credenciales incorrectas, intenta nuevamente.';
+        errorMsg.textContent = "Credenciales incorrectas.";
       }
     });
 
-    // =====================
-    // REGISTER (simulado con localStorage)
-    // =====================
-    registerForm.addEventListener('submit', async (e) => {
+    // ============ REGISTRO USUARIO ============
+    document.getElementById('registerFormUser').addEventListener('submit', async (e) => {
       e.preventDefault();
-      errorMsg.textContent = '';
 
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('regPassword').value;
-      const pass2 = document.getElementById('regPassword2').value;
+      const email = regEmailUser.value.toLowerCase();
+      const p1 = regPasswordUser.value;
+      const p2 = regPasswordUser2.value;
 
-      // Validación básica de contraseñas
-      if (pass !== pass2) {
-        errorMsg.textContent = 'Las contraseñas no coinciden.';
+      if (p1 !== p2) {
+        errorMsg.textContent = "Las contraseñas no coinciden.";
         return;
       }
 
-      // Validación de correo existente
       const usuarios = await cargarUsuarios();
-      if (usuarios.some(u => (u.email || '').toString().toLowerCase() === email)) {
-        errorMsg.textContent = 'El correo ya está registrado.';
+      if (usuarios.some(u => (u.email || "").toLowerCase() === email)) {
+        errorMsg.textContent = "El correo ya está registrado.";
         return;
       }
 
-      // Crear nuevo usuario simulado
       const nuevo = {
         id_usuario: Date.now(),
-        nombre: email.split('@')[0],
-        email: email,
-        password: pass,
-        rol: 'usuario',
-        servicios: []
+        tipo: "usuario",
+        email,
+        password: p1
       };
 
-      // Guardar en localStorage
-      const locales = JSON.parse(localStorage.getItem('usuariosLocal') || '[]');
+      const locales = JSON.parse(localStorage.getItem("usuariosLocal") || "[]");
       locales.push(nuevo);
-      localStorage.setItem('usuariosLocal', JSON.stringify(locales));
+      localStorage.setItem("usuariosLocal", JSON.stringify(locales));
 
-      // Autologin inmediato
-      localStorage.setItem('usuarioLogueado', JSON.stringify(nuevo));
-      window.location.href = 'userDetails.html';
+      localStorage.setItem("usuarioLogueado", JSON.stringify(nuevo));
+      window.location.href = "userDetails.html";
+    });
+
+    // ============ REGISTRO EMPRESA ============
+    document.getElementById('registerFormEmpresa').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nombre = empresaNombre.value;
+      const correo = empresaCorreo.value.toLowerCase();
+      const tel = empresaTelefono.value;
+      const nit = empresaNit.value;
+      const pass1 = empresaPass.value;
+      const pass2 = empresaPass2.value;
+
+      if (pass1 !== pass2) {
+        errorMsg.textContent = "Las contraseñas no coinciden.";
+        return;
+      }
+
+      const usuarios = await cargarUsuarios();
+      if (usuarios.some(u => (u.email || "").toLowerCase() === correo)) {
+        errorMsg.textContent = "El correo ya está registrado.";
+        return;
+      }
+
+      const empresa = {
+        id_usuario: Date.now(),
+        tipo: "empresa",
+        nombre_empresa: nombre,
+        email: correo,
+        telefono: tel,
+        nit: nit,
+        password: pass1
+      };
+
+      const locales = JSON.parse(localStorage.getItem("usuariosLocal") || "[]");
+      locales.push(empresa);
+      localStorage.setItem("usuariosLocal", JSON.stringify(locales));
+
+      localStorage.setItem("usuarioLogueado", JSON.stringify(empresa));
+      window.location.href = "userDetails.html";
     });
 
   });
   </script>
 
-  <!-- Bootstrap JS con Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

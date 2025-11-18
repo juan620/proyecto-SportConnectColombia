@@ -1,20 +1,20 @@
 [
   {
     "id_servicio": 1,
-    "nombre": "Desarrollo Web",
-    "descripcion": "Sitios modernos y responsivos.",
-    "precio": 150,
+    "nombre": "Shorth hombre",
+    "descripcion": "xs - xl, shorth en algodon",
+    "precio": 150000,
     "cantidad": 10,
     "en_promocion": true,
-    "imagen_url": "../assets/img/web.jpg"
+    "imagen_url": "../assets/img/hombre1.png"
   },
   {
     "id_servicio": 2,
-    "nombre": "Aplicaciones Móviles",
-    "descripcion": "Apps Android/iOS a medida.",
-    "precio": 300,
+    "nombre": "mujer conjunto",
+    "descripcion": "xs - xl, conjunto multiples colores",
+    "precio": 30000,
     "cantidad": 5,
     "en_promocion": false,
-    "imagen_url": "../assets/img/mobile.jpg"
+    "imagen_url": "../assets/img/mujer1.jpg"
   }
 ]

@@ -2,92 +2,145 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>TecnoNova Servicios - Panel Admin</title>
-  
-  <!-- CSS principal del proyecto -->
+  <title>SportConnect Colombia - Panel Admin</title>
+
+  <!-- CSS principal -->
   <link rel="stylesheet" href="../css/style.css">
+
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos de Bootstrap -->
+
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* Barra de búsqueda encima de tablas */
+    .search-box {
+      max-width: 260px;
+      margin-bottom: 12px;
+    }
+  </style>
+
 </head>
+
 <body>
 
-  <!-- Navbar dinámico cargado con include.js -->
+  <!-- Navbar -->
   <div data-include="navbar"></div>
 
-  <!-- Contenido principal del Panel -->
   <main class="container my-5">
+
     <h1 class="mb-4 text-center">Panel de Administración</h1>
 
     <!-- ==========================
-         Tabla de Clientes Activos
-         ========================== -->
-    <div class="card shadow-sm mb-5">
-      <div class="card-header bg-primary text-white">
-        Clientes Activos
-      </div>
-      <div class="card-body table-responsive">
-        <table class="table table-hover align-middle">
-          <thead class="table-light">
-            <tr>
-              <th>#</th>
-              <th>Nombre</th>
-              <th>Tipo de Producto</th>
-              <th>Días de Servicio</th>
-              <th>Descripción</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="clientesTable">
-            <!-- Esta tabla se llena dinámicamente con JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- ==========================
-         Tabla de Servicios
-         ========================== -->
-    <div class="card shadow-sm mb-5">
+           PRODUCTOS
+    =========================== -->
+    <div class="card shadow-sm mb-4">
       <div class="card-header bg-success text-white">
-        Servicios Disponibles
+        Productos Disponibles
       </div>
-      <div class="card-body table-responsive">
-        <table class="table table-hover align-middle">
-          <thead class="table-light">
-            <tr>
-              <th>#</th>
-              <th>Nombre</th>
-              <th>Descripción</th>
-              <th>Precio</th>
-              <th>Cantidad</th>
-              <th>En Promoción</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="serviciosTable">
-            <!-- Esta tabla también se llena dinámicamente con JS -->
-          </tbody>
-        </table>
+
+      <div class="card-body">
+
+        <!-- Buscador -->
+        <input id="buscarServicios" type="text" class="form-control search-box" placeholder="Buscar producto...">
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Promoción</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="serviciosTable"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
     <!-- ==========================
-         Tarjetas de Funcionalidades
-         ========================== -->
+           USUARIOS
+    =========================== -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-primary text-white">
+        Usuarios Registrados
+      </div>
+
+      <div class="card-body">
+
+        <!-- Buscador -->
+        <input id="buscarClientes" type="text" class="form-control search-box" placeholder="Buscar usuario...">
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Compras</th>
+                <th>Días</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clientesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================
+           TABLA: VENTAS
+    =========================== -->
+    <div class="card shadow-sm mb-5">
+      <div class="card-header bg-dark text-white">
+        Ventas Registradas
+      </div>
+
+      <div class="card-body">
+
+        <!-- Buscador -->
+        <input id="buscarVentas" type="text" class="form-control search-box" placeholder="Buscar venta...">
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID Venta</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Valor</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="ventasTable">
+              
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==========================
+            TARJETAS
+    =========================== -->
     <div class="row g-4">
-      <!-- Agregar servicio -->
+
+      <!-- Agregar Producto -->
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
             <i class="bi bi-plus-circle-fill text-success fs-1 mb-2"></i>
-            <h5 class="card-title">Agregar Servicios</h5>
-            <p class="card-text">Agregar un nuevo servicio al sistema.</p>
-            <!-- Botón que abre modal de agregar servicio -->
-            <button type="button" class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#modalAgregar">
-              Agregar
-            </button>
+            <h5 class="card-title">Agregar Producto</h5>
+            <p class="card-text">Añadir un nuevo producto al inventario.</p>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalAgregar">Agregar</button>
           </div>
         </div>
       </div>
@@ -98,66 +151,72 @@
           <div class="card-body">
             <i class="bi bi-graph-up-arrow text-primary fs-1 mb-2"></i>
             <h5 class="card-title">Reportes</h5>
-            <p class="card-text">Visualizar reportes de servicios y clientes.</p>
+            <p class="card-text">Visualizar estadísticas del sistema.</p>
             <a class="btn btn-primary" href="reportes.html">Ver Reportes</a>
           </div>
         </div>
       </div>
 
-      <!-- Configuración -->
+      <!-- Nueva tarjeta: Registrar Venta -->
       <div class="col-md-4">
         <div class="card text-center shadow-sm">
           <div class="card-body">
-            <i class="bi bi-gear-fill text-warning fs-1 mb-2"></i>
-            <h5 class="card-title">Configuración</h5>
-            <p class="card-text">Configurar los parámetros de la empresa y servicios.</p>
-            <!-- Botón que abre modal de configuración -->
-            <button class="btn btn-warning text-white" data-bs-toggle="modal" data-bs-target="#modalConfig">
-              Configurar
-            </button>
+            <i class="bi bi-receipt-cutoff text-warning fs-1 mb-2"></i>
+            <h5 class="card-title">Registrar Venta</h5>
+            <p class="card-text">Agregar una factura o venta manual.</p>
+            <button class="btn btn-warning text-white" data-bs-toggle="modal" data-bs-target="#modalVenta">Registrar</button>
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- ==========================
-         Modal: Agregar Servicio
-         ========================== -->
-    <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true">
+      MODAL AGREGAR PRODUCTO
+    =========================== -->
+    <div class="modal fade" id="modalAgregar" tabindex="-1">
       <div class="modal-dialog">
         <div class="modal-content">
-          
+
           <div class="modal-header">
-            <h5 class="modal-title" id="modalAgregarLabel">Agregar nuevo servicio</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            <h5 class="modal-title">Agregar nuevo producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
 
           <div class="modal-body">
-            <!-- Formulario para capturar datos del nuevo servicio -->
+
             <form>
               <div class="mb-3">
-                <label for="imagen" class="form-label">Imagen del servicio</label>
-                <input class="form-control" type="file" id="imagen" accept="image/*">
+                <label class="form-label">Imagen</label>
+                <input type="file" class="form-control">
               </div>
+
               <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre del servicio</label>
-                <input type="text" class="form-control" id="nombre" placeholder="Ejemplo: Desarrollo Web">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control">
               </div>
+
               <div class="mb-3">
-                <label for="descripcion" class="form-label">Descripción</label>
-                <textarea class="form-control" id="descripcion" rows="3" placeholder="Escribe una breve descripción"></textarea>
+                <label class="form-label">Descripción</label>
+                <textarea class="form-control" rows="3"></textarea>
               </div>
+
               <div class="mb-3">
-                <label for="precio" class="form-label">Precio aproximado</label>
-                <input type="number" class="form-control" id="precio" placeholder="Ejemplo: 150">
+                <label class="form-label">Precio</label>
+                <input type="number" class="form-control">
               </div>
+
+              <div class="mb-3">
+                <label class="form-label">Cantidad</label>
+                <input type="number" class="form-control">
+              </div>
+
             </form>
           </div>
 
-          <!-- Botones de acción -->
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button class="btn btn-secondary">Cancelar</button>
+            <button class="btn btn-primary">Guardar</button>
           </div>
 
         </div>
@@ -165,135 +224,167 @@
     </div>
 
     <!-- ==========================
-         Modal: Configuración
-         ========================== -->
-    <div class="modal fade" id="modalConfig" tabindex="-1" aria-hidden="true">
+      NUEVO MODAL: REGISTRAR VENTA
+    =========================== -->
+    <div class="modal fade" id="modalVenta" tabindex="-1">
       <div class="modal-dialog">
-        <div class="modal-content shadow-lg">
+        <div class="modal-content">
+
           <div class="modal-header bg-warning text-white">
-            <h5 class="modal-title">Configuración del Sistema</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            <h5 class="modal-title">Registrar Venta / Factura</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
           </div>
+
           <div class="modal-body">
-            <!-- Formulario de configuración -->
-            <form id="configForm">
+            <form id="ventaForm">
+
               <div class="mb-3">
-                <label class="form-label">Notificaciones</label>
-                <select class="form-select" id="notificaciones">
-                  <option value="on">Activadas</option>
-                  <option value="off">Desactivadas</option>
+                <label class="form-label">Imagen de la factura</label>
+                <input type="file" class="form-control" accept="image/*">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Valor de la venta</label>
+                <input type="number" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" class="form-control">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Cliente</label>
+                <input type="text" class="form-control" placeholder="Nombre del cliente...">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Productos asociados</label>
+                <select class="form-select" multiple>
+                  <option>Buscar producto...</option>
                 </select>
               </div>
-              <div class="mb-3">
-                <label for="horario" class="form-label">Horario de Atención</label>
-                <input type="text" class="form-control" id="horario" placeholder="Ej: 8:00 AM - 6:00 PM">
-              </div>
-              <div class="mb-3">
-                <label class="form-label">Tema Visual</label>
-                <select class="form-select" id="tema">
-                  <option value="claro">Claro</option>
-                  <option value="oscuro">Oscuro</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-success w-100">Guardar Configuración</button>
+
+              <button class="btn btn-warning text-white w-100">Guardar Venta</button>
+
             </form>
           </div>
+
         </div>
       </div>
     </div>
 
   </main>
 
-  <!-- Footer dinámico -->
   <div data-include="footer"></div>
 
-  <!-- Scripts -->
+  <!-- JS -->
   <script src="../js/include.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // ======================
-    // Cargar Clientes desde JSON
-    // ======================
-    fetch("../data/clientes.json")
-      .then(res => res.json())
-      .then(clientes => {
-        const tbody = document.getElementById("clientesTable");
-        clientes.forEach(cliente => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${cliente.id}</td>
-            <td>${cliente.nombre}</td>
-            <td>${cliente.producto}</td>
-            <td>${cliente.dias}</td>
-            <td>${cliente.descripcion}</td>
-            <td>
-              <!-- Botones de acción: editar y eliminar -->
-              <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
-              <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-      });
 
-    // ======================
-    // Cargar Servicios desde JSON
-    // ======================
+    /* ========================
+          Cargar productos
+    ======================== */
     fetch("../data/servicios.json")
-      .then(res => res.json())
+      .then(r => r.json())
       .then(servicios => {
         const tbody = document.getElementById("serviciosTable");
-        servicios.forEach(servicio => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${servicio.id_servicio}</td>
-            <td>${servicio.nombre}</td>
-            <td>${servicio.descripcion}</td>
-            <td>$${servicio.precio}</td>
-            <td>${servicio.cantidad}</td>
-            <td>${servicio.en_promocion ? "✅" : "❌"}</td>
-            <td>
-              <!-- Botones de acción: editar y eliminar -->
-              <button class="btn btn-sm btn-info me-1"><i class="bi bi-pencil-fill"></i></button>
-              <button class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i></button>
-            </td>
-          `;
-          tbody.appendChild(tr);
+
+        servicios.forEach(s => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${s.id_servicio}</td>
+              <td>${s.nombre}</td>
+              <td>${s.descripcion}</td>
+              <td>$${s.precio}</td>
+              <td>${s.cantidad}</td>
+              <td>${s.en_promocion ? "✔" : "✘"}</td>
+              <td>
+                <button class="btn btn-info btn-sm me-2"><i class="bi bi-pencil-fill"></i></button>
+                <button class="btn btn-danger btn-sm"><i class="bi bi-trash-fill"></i></button>
+              </td>
+            </tr>`;
+        });
+
+        // AUTO-llenar productos en el selector del modal de ventas
+        const select = document.querySelector("#modalVenta select");
+        servicios.forEach(s => {
+          select.innerHTML += `<option value="${s.id_servicio}">${s.nombre}</option>`;
         });
       });
 
-    // ======================
-    // Guardar configuración en LocalStorage
-    // ======================
-    document.getElementById("configForm").addEventListener("submit", (e) => {
-      e.preventDefault();
+    /* ========================
+          Cargar clientes
+    ======================== */
+    fetch("../data/clientes.json")
+      .then(r => r.json())
+      .then(clientes => {
+        const tbody = document.getElementById("clientesTable");
 
-      const config = {
-        notificaciones: document.getElementById("notificaciones").value,
-        horario: document.getElementById("horario").value,
-        tema: document.getElementById("tema").value
-      };
+        clientes.forEach(c => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${c.id}</td>
+              <td>${c.nombre}</td>
+              <td>${c.compras}</td>
+              <td>${c.dias}</td>
+              <td>${c.correo}</td>
+              <td>
+                <button class="btn btn-info btn-sm me-2"><i class="bi bi-pencil-fill"></i></button>
+                <button class="btn btn-danger btn-sm"><i class="bi bi-trash-fill"></i></button>
+              </td>
+            </tr>`;
+        });
+      });
+      /* ========================
+          Cargar facturas
+    ======================== */
+    fetch("../data/factura.json")
+      .then(r => r.json())
+      .then(clientes => {
+        const tbody = document.getElementById("ventasTable");
 
-      // Persistencia de configuración
-      localStorage.setItem("configuracionSistema", JSON.stringify(config));
-      alert("Configuración guardada correctamente ✅");
+        clientes.forEach(c => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${c.id}</td>
+              <td>${c.fecha}</td>
+              <td>${c.cliente}</td>
+              <td>${c.valor}</td>
+              
+              <td>
+                <button class="btn btn-info btn-sm me-2"><i class="bi bi-pencil-fill"></i></button>
+                <button class="btn btn-danger btn-sm"><i class="bi bi-trash-fill"></i></button>
+              </td>
+            </tr>`;
+        });
+      });
 
-      // Cerrar modal después de guardar
-      bootstrap.Modal.getInstance(document.getElementById("modalConfig")).hide();
-    });
+    /* ========================
+        Buscadores de tablas
+    ======================== */
 
-    // ======================
-    // Cargar configuración guardada al iniciar
-    // ======================
-    document.addEventListener("DOMContentLoaded", () => {
-      const savedConfig = JSON.parse(localStorage.getItem("configuracionSistema"));
-      if (savedConfig) {
-        document.getElementById("notificaciones").value = savedConfig.notificaciones;
-        document.getElementById("horario").value = savedConfig.horario;
-        document.getElementById("tema").value = savedConfig.tema;
-      }
-    });
+    // Filtrar filas
+    function filtrarTabla(inputId, tableId) {
+      document.getElementById(inputId).addEventListener("keyup", function () {
+        let filtro = this.value.toLowerCase();
+        let filas = document.querySelectorAll(`#${tableId} tr`);
+
+        filas.forEach(fila => {
+          fila.style.display = fila.textContent.toLowerCase().includes(filtro)
+            ? ""
+            : "none";
+        });
+      });
+    }
+
+    filtrarTabla("buscarServicios", "serviciosTable");
+    filtrarTabla("buscarClientes", "clientesTable");
+    filtrarTabla("buscarVentas", "ventasTable");
+
   </script>
+
 </body>
 </html>

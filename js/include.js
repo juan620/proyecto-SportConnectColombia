@@ -18,42 +18,56 @@ document.addEventListener("DOMContentLoaded", function() {
   if (navbarDiv) {
     // Se inserta HTML del navbar con enlaces, logo y botones
     navbarDiv.innerHTML = `
-<nav class="navbar navbar-expand-lg navbar-light bg-light px-3">
-  <div class="container-fluid">
-    <!-- Logo + nombre de la empresa -->
-    <a class="navbar-brand" href="../index.html">
-      <img src="${logoPath}" width="30" height="30" class="d-inline-block align-top" alt="">
-      TecnoNova Servicios
-    </a>
+ <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-3">
+    <div class="container-fluid">
 
-    <!-- Botón hamburguesa (visible en dispositivos pequeños) -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+      <!-- Logo + nombre -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="${logoPath}" width="32" height="32" alt="Logo" class="rounded">
+        <span class="fw-semibold">SportConnect Colombia</span>
+      </a>
 
-    <!-- Menú de navegación -->
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav me-3">
-        <li class="nav-item">
-          <a class="nav-link" href="${viewsPath}servicios.html">Servicios Web</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="${viewsPath}serviciosMoviles.html">Redes / Moviles</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="${viewsPath}soporte.html">Soporte IT</a>
-        </li>
-      </ul>
+      <!-- Botón hamburguesa -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      <!-- Botones de acceso rápido -->
-      <div class="d-flex gap-2">
-        <a href="${viewsPath}adminPanel.html" class="btn btn-danger">Admin Panel</a>
-        <a href="${viewsPath}login.html" class="btn btn-primary">Login</a>
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- Links principales -->
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link px-3" href="${viewsPath}servicios.html">Hombre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" href="${viewsPath}serviciosMujer.html">Mujer</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" href="${viewsPath}accesorios.html">Accesorios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" href="${viewsPath}soporte.html">Soporte</a>
+          </li>
+        </ul>
+
+        <!-- Separador visible en pantallas grandes -->
+        <span class="d-none d-lg-block mx-3 text-secondary">|</span>
+
+        <!-- Botones responsivos -->
+        <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+          <a href="${viewsPath}adminPanel.html" class="btn btn-outline-dark btn-sm px-3">
+            Admin Panel
+          </a>
+          <a href="${viewsPath}login.html" class="btn btn-dark btn-sm px-3">
+            Login
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+
 `;
   }
 
@@ -71,11 +85,11 @@ document.addEventListener("DOMContentLoaded", function() {
             <!-- Información de la empresa -->
             <div class="col-md-4">
               <div class="d-flex align-items-center mb-3">
-                <img src="${logoPath}" alt="TecnoNova Servicios" width="40" height="40" class="me-2">
-                <span class="fs-5 fw-bold">TecnoNova Servicios</span>
+                <img src="${logoPath}" alt="SportConnect Colombia" width="40" height="40" class="me-2">
+                <span class="fs-5 fw-bold">SportConnect Colombia</span>
               </div>
               <p class="text-white-50">
-                Empresa líder en servicios tecnológicos que ofrece soluciones innovadoras para empresas de todo el mundo.
+                Líderes en productos en diferenetes deportes en Colombia
               </p>
             </div>
 
@@ -83,9 +97,9 @@ document.addEventListener("DOMContentLoaded", function() {
             <div class="col-md-4">
               <h5 class="mb-3 text-white">Contact Information</h5>
               <ul class="list-unstyled text-white">
-                <li class="mb-2"><i class="bi bi-envelope text-primary me-2"></i> contact@tecnonova.com</li>
-                <li class="mb-2"><i class="bi bi-telephone text-primary me-2"></i> +1 (555) 123-4567</li>
-                <li><i class="bi bi-geo-alt text-primary me-2"></i> 123 Tech Street, Silicon Valley, CA 94105</li>
+                <li class="mb-2"><i class="bi bi-envelope text-primary me-2"></i> contact@sportconnect.com</li>
+                <li class="mb-2"><i class="bi bi-telephone text-primary me-2"></i> +57 (555) 123-4567</li>
+                <li><i class="bi bi-geo-alt text-primary me-2"></i> 123 Bogota, Colombia</li>
               </ul>
             </div>
 
@@ -104,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function() {
           <!-- Derechos de autor -->
           <div class="border-top border-secondary mt-4 pt-3 text-center">
             <p class="text-white-50">
-              © 2025 TecnoNova Servicios. All rights reserved. | 
+              © 2025 SportConnect Colombia. Todos los derechos reservados. | 
               <a href="#" class="text-decoration-none text-white-50">Privacy Policy</a> | 
               <a href="#" class="text-decoration-none text-white-50">Terms of Service</a>
             </p>
